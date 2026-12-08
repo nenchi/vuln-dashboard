@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # stdlib only: no pip install, the base image is the only dependency. Pinned by digest: Renovate also
 # picks up rebuilds of the same tag (Alpine security fixes), each one an automatic patch release
-FROM python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+FROM python:3.15.2-alpine@sha256:730e98cd3e2b865e159a374ae3297bb811cee716e94bb027865e53ea805b4614
 
 COPY app/ /app/
 COPY site/ /srv/
