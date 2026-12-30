@@ -8,6 +8,8 @@
   ],
   "platformAutomerge": false,
   "dependencyDashboard": false,
+  "description": "Updates come on Tuesdays in one PR, merged once its tests are green: one patch release a week. Security alerts come at once.",
+  "schedule": ["* * * * 2"],
   "packageRules": [
     {
       "description": "Python: patch PR (3.13.8 → 3.13.17: automerged, automatic release) kept apart from the minor PR (→ 3.15: by hand); without this Renovate only offers the newest minor",
@@ -87,6 +89,30 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "Last: everything that automerges in ONE PR = one patch release",
+      "matchUpdateTypes": ["patch", "digest"],
+      "groupName": "all automerged updates",
+      "groupSlug": "all-automerged"
+    },
+    {
+      "matchDatasources": ["cdnjs"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "all automerged updates",
+      "groupSlug": "all-automerged"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "all automerged updates",
+      "groupSlug": "all-automerged"
+    },
+    {
+      "matchPackageNames": ["aquasec/trivy"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "all automerged updates",
+      "groupSlug": "all-automerged"
     }
   ],
   "customManagers": [
